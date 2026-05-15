@@ -1,10 +1,6 @@
 # 💊 Farmácia Gen Frontend
 
 <p align="center">
-  <img src="./public/logo.png" alt="Farmácia Gen" width="200"/>
-</p>
-
-<p align="center">
   Interface web desenvolvida em React + TypeScript para gerenciamento de categorias de uma farmácia.
 </p>
 
@@ -44,14 +40,6 @@ Além da integração com backend, o projeto foi desenvolvido com foco em:
 
 ---
 
-# 🖼️ Preview da Aplicação
-
-## 🏠 Tela Inicial
-
-![Preview do Projeto](./public/logo.png)
-
----
-
 # ✨ Funcionalidades Implementadas
 
 ## 📂 CRUD Completo de Categorias
@@ -61,10 +49,6 @@ Além da integração com backend, o projeto foi desenvolvido com foco em:
 - ✅ Atualização de categorias
 - ✅ Exclusão de categorias
 - ✅ Busca automática por ID
-- ✅ Reaproveitamento de formulário para Create e Update
-- ✅ Navegação dinâmica com React Router DOM
-- ✅ Loading Spinner durante carregamentos
-- ✅ Integração completa com API REST
 
 ---
 
@@ -139,7 +123,6 @@ Durante o desenvolvimento foram aplicados conceitos importantes como:
 # 📁 Estrutura do Projeto
 
 ```bash
-FARMACIA_GEN_FRONTEND
 ├── public/
 │   ├── icons.svg
 │   └── logo.png
@@ -264,6 +247,99 @@ http://localhost:5173
 ```
 
 ---
+
+# 🔗 Backend da Aplicação
+
+Este frontend depende de uma API REST desenvolvida separadamente em **NestJS**, responsável pelo gerenciamento dos dados da aplicação.
+
+Antes de executar o frontend, é necessário subir o backend localmente.
+
+## 📦 Repositório do Backend
+
+👉 **Farmácia Gen API (NestJS)**  
+https://github.com/yguidella/farmacia_gen
+
+---
+
+## ▶️ Como executar o backend
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/yguidella/farmacia_gen.git
+```
+
+### 2. Entre na pasta do projeto
+
+```bash
+cd farmacia_gen
+```
+
+### 3. Instale as dependências
+
+```bash
+npm install
+```
+
+### 4. Configure as variáveis de ambiente
+
+Certifique-se de configurar corretamente:
+
+- conexão com banco de dados
+- credenciais locais
+- demais variáveis necessárias no arquivo `.env`
+
+---
+
+### 5. Execute o servidor
+
+```bash
+npm run start:dev
+```
+
+---
+
+## 🌐 URL utilizada pelo frontend
+
+O frontend está configurado para consumir a API em:
+
+```bash
+http://localhost:4000
+```
+
+Essa configuração pode ser encontrada em:
+
+```bash
+src/services/Service.ts
+```
+
+```ts
+const api = axios.create({
+  baseURL: "http://localhost:4000"
+});
+```
+
+---
+
+## 🛠️ Tecnologias esperadas no backend
+
+- NestJS
+- TypeScript
+- TypeORM
+- Banco de dados relacional
+- API REST
+- CORS habilitado para integração com Vite
+
+---
+
+## ⚠️ Importante
+
+Se o backend não estiver rodando corretamente, o frontend poderá apresentar erros como:
+
+- falha ao listar categorias
+- erro ao cadastrar ou editar registros
+- spinner de carregamento infinito
+- erros de conexão (`Network Error`)
 
 # 💻 Exemplos de Uso
 
@@ -439,5 +515,9 @@ Durante o desenvolvimento deste projeto foram aprofundados conhecimentos em:
 # 👩‍💻 Desenvolvido por
 
 ### Yasmin Guidella
+
+Projeto desenvolvido com foco em aprendizado prático de desenvolvimento frontend moderno utilizando React, TypeScript e integração com APIs REST.
+
+---
 
 Projeto desenvolvido com foco em aprendizado prático de desenvolvimento frontend moderno utilizando React, TypeScript e integração com APIs REST.
