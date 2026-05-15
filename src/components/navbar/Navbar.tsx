@@ -13,7 +13,7 @@ function Navbar() {
         <div className='flex gap-4 items-center'>
           <Link to='/produtos' className='hover:underline'>Produtos</Link>
           <Link to='/categorias' className='hover:underline'>Categorias</Link>
-          <Link to='/cadastrocategoria' className='hover:underline'>Cadastrar Categoria</Link>
+          <Link to='/cadastrarcategoria' className='hover:underline'>Cadastrar Categoria</Link>
           
           <div className='flex gap-2 ml-4 text-white'>
             <Link to='/login'>
