@@ -517,7 +517,3 @@ Durante o desenvolvimento deste projeto foram aprofundados conhecimentos em:
 ### Yasmin Guidella
 
 Projeto desenvolvido com foco em aprendizado prático de desenvolvimento frontend moderno utilizando React, TypeScript e integração com APIs REST.
-
----
-
-Projeto desenvolvido com foco em aprendizado prático de desenvolvimento frontend moderno utilizando React, TypeScript e integração com APIs REST.
