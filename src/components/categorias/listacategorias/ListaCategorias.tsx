@@ -3,6 +3,7 @@ import { DNA } from 'react-loader-spinner';
 import type Categoria from '../../../models/Categoria';
 import { buscar } from '../../../services/Service';
 import CardCategorias from '../cardcategorias/CardCategorias';
+import { ToastAlerta } from '../../../utils/ToastAlerta';
 
 function ListaCategorias() {
   const [categorias, setCategorias] = useState<Categoria[]>([]);
@@ -11,7 +12,7 @@ function ListaCategorias() {
     try {
       await buscar('/categorias', setCategorias);
     } catch (error: any) {
-      alert('Erro ao buscar categorias');
+      ToastAlerta('Erro ao buscar categorias', 'erro');
     }
   }
 

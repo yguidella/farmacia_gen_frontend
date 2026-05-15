@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import type Categoria from '../../../models/Categoria';
 import { buscar, deletar } from '../../../services/Service';
+import { ToastAlerta } from '../../../utils/ToastAlerta';
 
 function DeletarCategoria() {
   const [categoria, setCategoria] = useState<Categoria>({} as Categoria);
@@ -14,7 +15,7 @@ function DeletarCategoria() {
     try {
       await buscar(`/categorias/${id}`, setCategoria);
     } catch (error: any) {
-      alert('Erro ao buscar categoria');
+      ToastAlerta('Erro ao buscar categoria', 'erro');
     }
   }
 
@@ -31,9 +32,9 @@ function DeletarCategoria() {
   async function deletarCategoria() {
     try {
       await deletar(`/categorias/${id}`);
-      alert('Categoria apagada com sucesso');
+      ToastAlerta('Categoria apagada com sucesso', 'sucesso');
     } catch (error) {
-      alert('Erro ao apagar a Categoria');
+      ToastAlerta('Erro ao apagar a Categoria', 'erro');
     }
 
     retornar();
